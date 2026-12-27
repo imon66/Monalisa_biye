@@ -115,7 +115,7 @@ export default function Families() {
               alt={families.blessing.photo.alt}
               width={families.blessing.photo.w}
               height={families.blessing.photo.h}
-              loading="lazy"
+              loading="eager"
               decoding="async"
             />
             <figcaption>

@@ -64,7 +64,7 @@ export default function Closing() {
                 alt={closing.photo.alt}
                 width={closing.photo.w}
                 height={closing.photo.h}
-                loading="lazy"
+                loading="eager"
                 decoding="async"
               />
             </div>
