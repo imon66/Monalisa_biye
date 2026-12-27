@@ -475,13 +475,13 @@ section {
   -webkit-backdrop-filter: blur(8px);
   backdrop-filter: blur(8px);
   box-shadow: 0 0 0 1px rgba(243, 213, 143, 0.55), 0 12px 28px rgba(0, 0, 0, 0.35);
-  translate: -50% 0;
-  transform: translateY(160%);
+  /* centred inside transform, not with the `translate` property, which older phone browsers ignore */
+  transform: translate(-50%, 160%);
   opacity: 0;
   transition: transform 0.45s cubic-bezier(0.2, 0.9, 0.3, 1.15), opacity 0.3s ease;
 }
 .quick-nav.is-on {
-  transform: none;
+  transform: translateX(-50%);
   opacity: 1;
 }
 .quick-nav a {
