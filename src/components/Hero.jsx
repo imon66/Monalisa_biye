@@ -2,8 +2,8 @@ import { useEffect, useRef, useState } from 'react';
 import { gsap, useGSAP, K, T } from '../lib/gsap';
 import { usePetals } from '../lib/petals';
 import { card } from '../data/card';
-import { Kalash, Shankha, KalkaFlourish, Kalka, Prajapati, AlponaBand, ChandanArc, KolaGachh, KolaPataSpray } from './art/Art';
-import { drawAlpona } from '../lib/alpona';
+import { GachhKouto, BoronKulo, FrameCorner } from './art/Art';
+import { Word, Swash } from './Lettering';
 
 /** Marigold toran hanging across the top, with mango leaves. */
 function Toran() {
@@ -46,23 +46,98 @@ function Toran() {
   );
 }
 
+/**
+ * The heading set like hand-lettering: a small red line, a large red word and a gold
+ * word, with swashes running off the matra (headline) of each line. Units: 400 × 256.
+ */
+function Lettering({ lines }) {
+  const [top, main, gold] = lines;
+  const red = 'url(#lt-red)';
+  const gilt = 'url(#lt-gold)';
+  return (
+    <svg className="lettering" viewBox="0 0 400 256" role="img" aria-label={lines.join(' ')}>
+      <g filter="url(#lt-lift)">
+        {/* আমাদের একমাত্র */}
+        <Swash
+          body="M82 37.2 C66 35 53 37.5 45 45 C54 40.5 67 39.6 82 40Z"
+          curl="M45.3 44.8 C39.5 50.5 42 58 48.5 55.8 C52.5 54.3 51 49.2 46.8 50"
+          width={1.5}
+          fill={red}
+          edgeColor="#e3ad4f"
+        />
+        <Swash
+          body="M330 37.2 C343 36.5 351 33.5 356 27 C352 34.5 343 39.5 330 40Z"
+          curl="M355.8 27.3 C359.5 21.5 355.5 16.5 351 19"
+          width={1.4}
+          fill={red}
+          edgeColor="#e3ad4f"
+        />
+        <Word x={206} y={62} size={40} bold={0.9} edge={1.6} fill={red} edgeColor="#e3ad4f" filter="url(#lt-brush)">
+          {top}
+        </Word>
+
+        {/* মেয়ের */}
+        <Swash
+          body="M58 72.6 C40 70 24 72 14 84 C25 77 40 76.5 58 81.5Z"
+          curl="M14.5 83.5 C7 92 10 103 19 101 C26 99.5 25 91 18.5 92.5"
+          width={2.6}
+          fill={red}
+          edgeColor="#e3ad4f"
+        />
+        <Swash
+          body="M344 72.6 C366 72 382 68 392 57 C384 70 368 79 344 81.5Z"
+          curl="M391.5 57.5 C396 51 393 45 388 47"
+          width={2}
+          fill={red}
+          edgeColor="#e3ad4f"
+        />
+        <Swash
+          body="M336 151 C356 158 372 154 382 140 C376 158 356 165 333 157Z"
+          curl="M382 140.5 C388 131 383 122 376 125.5 C371 128 373 135 378.5 133.5"
+          width={2.2}
+          fill={red}
+          edgeColor="#e3ad4f"
+        />
+        <Word x={200} y={152} size={128} bold={3.2} edge={2.6} fill={red} edgeColor="#e3ad4f" filter="url(#lt-brush)">
+          {main}
+        </Word>
+
+        {/* বিয়ে */}
+        <Swash
+          body="M151 161.5 C122 161 101 172 87 198 C102 176 124 168.5 151 168.5Z"
+          curl="M87.3 197.5 C79 211 86.5 223.5 97.5 219 C105.5 215.5 103 205.5 95 207.3"
+          width={2.2}
+          fill={gilt}
+          edgeColor="#9a5f14"
+        />
+        <Swash
+          body="M326 161.5 C345 161.5 361 159 371 150 C362 163 346 168.5 326 168.5Z"
+          curl="M370.6 150.4 C375.5 144 372 137.5 366.5 139.5"
+          width={1.8}
+          fill={gilt}
+          edgeColor="#9a5f14"
+        />
+        <Swash
+          body="M196 236 C250 244 318 246 357 235 C320 251 250 251 196 236Z"
+          curl="M356.6 235.2 C367 229 366 218.5 358 219 C352.5 219.5 352 226 357.5 226.5"
+          width={2}
+          fill={gilt}
+          edgeColor="#9a5f14"
+        />
+        <Word x={238} y={226} size={104} bold={2.6} edge={2} fill={gilt} edgeColor="#9a5f14">
+          {gold}
+        </Word>
+      </g>
+    </svg>
+  );
+}
+
 export default function Hero({ started }) {
   const root = useRef(null);
   const petals = useRef(null);
   const intro = useRef(null);
-  const mandala = useRef(null);
   const { hero, couple, mantra } = card;
   usePetals(petals, 26);
-
-  // faint sindoor alpona behind the title
-  useEffect(() => {
-    const c = mandala.current;
-    const paint = () => drawAlpona(c, 'rgba(193,18,31,.09)');
-    paint();
-    const ro = new ResizeObserver(paint);
-    ro.observe(c);
-    return () => ro.disconnect();
-  }, []);
 
   useGSAP(
     () => {
@@ -73,20 +148,12 @@ export default function Hero({ started }) {
         .timeline({ paused: true, defaults: { ease: 'power3.out' } })
         .from('.toran', { yPercent: -100, autoAlpha: 0, duration: 0.9 * T })
         .from('.frame', { autoAlpha: 0, scale: 1.04, duration: 0.9 * T }, '<')
-        .from('.hero-alpona', { clipPath: 'inset(0 50% 0 50%)', duration: 1.2 * T, ease: 'power2.inOut' }, '<')
-        .from('.hero-mandala', { autoAlpha: 0, scale: 0.7, duration: 1.8 * T, ease: 'power2.out' }, '<')
-        .from('.hero-kola svg', { scaleY: 0.15, autoAlpha: 0, transformOrigin: '50% 100%', duration: 1.2 * T, ease: 'back.out(1.4)' }, '<0.2')
-        .from('.hero-chandan circle', { scale: 0, transformOrigin: '50% 50%', stagger: 0.025, duration: 0.4, ease: 'back.out(3)' }, '-=0.6')
-        .from('.hero-praja', { autoAlpha: 0, scale: 0.3, rotation: -20, duration: 0.8, ease: 'back.out(2.2)' }, '-=0.5')
-        .from('.mantra', { autoAlpha: 0, y: -12, duration: 0.6 }, '-=0.5')
+        .from('.mantra', { autoAlpha: 0, y: -12, duration: 0.6 }, '-=0.3')
         .to('.title-wrap', { '--reveal': 1, duration: 1.9 * T, ease: 'power1.inOut' }, '<')
-        .from('.title-flourish', { autoAlpha: 0, scaleX: 0.2, duration: 0.9 }, '-=1')
         .from('.hero-names > *', { autoAlpha: 0, y: 34 * K, scale: 0.9, stagger: 0.14, duration: 0.9 * T }, '-=0.9')
-        .from('.hero-sub, .hero-date-wrap', { autoAlpha: 0, y: 10, stagger: 0.12, duration: 0.6 }, '-=0.4')
+        .from('.hero-sub', { autoAlpha: 0, y: 10, duration: 0.6 }, '-=0.4')
         .from('.hero-prop.l svg', { xPercent: -160, rotation: -12, duration: 1.1 * T }, '-=1.1')
         .from('.hero-prop.r svg', { xPercent: 160, rotation: 12, duration: 1.1 * T }, '<')
-        .from('.kola-spray.hs-l svg', { xPercent: -60, autoAlpha: 0, duration: 1.3 * T }, '<0.1')
-        .from('.kola-spray.hs-r svg', { xPercent: 60, autoAlpha: 0, duration: 1.3 * T }, '<')
         .from('.scroll-cue', { autoAlpha: 0, y: 12, duration: 0.6 }, '-=0.4');
 
       // gentle parallax as the hero scrolls away
@@ -109,60 +176,29 @@ export default function Hero({ started }) {
       <div className="frame" aria-hidden="true">
         {['tl', 'tr', 'bl', 'br'].map((c) => (
           <i key={c} className={`c ${c}`}>
-            <Kalka />
+            <FrameCorner />
           </i>
         ))}
       </div>
 
-      <canvas className="hero-mandala" ref={mandala} aria-hidden="true" />
-      <span className="hero-kola l" aria-hidden="true">
-        <KolaGachh />
-      </span>
-      <span className="hero-kola r" aria-hidden="true">
-        <KolaGachh flip />
-      </span>
-
       <div className="hero-inner">
-        <div className="hero-crest">
-          <ChandanArc className="hero-chandan" />
-          <Prajapati className="hero-praja" />
-        </div>
         <p className="mantra">{mantra}</p>
         <h1 className="title-wrap">
-          <span className="title">{hero.title}</span>
+          <Lettering lines={hero.lettering} />
         </h1>
-        <KalkaFlourish className="title-flourish" />
         <p className="hero-names">
           <span>{couple.groom}</span>
           <span className="amp">ও</span>
           <span>{couple.bride}</span>
         </p>
         <p className="hero-sub">{hero.sub}</p>
-        <span className="hero-date-wrap">
-          <p className="hero-date">
-            <span className="hd-bn">{hero.dateBn}</span>
-            <span className="hd-en">{hero.dateEn}</span>
-          </p>
-        </span>
       </div>
-
-      <div className="hero-alpona" aria-hidden="true">
-        <AlponaBand />
-      </div>
-
-      {/* banana leaves peeking in behind the kalash and shankha (phones and tablets) */}
-      <span className="kola-spray hs-l" aria-hidden="true">
-        <KolaPataSpray />
-      </span>
-      <span className="kola-spray hs-r" aria-hidden="true">
-        <KolaPataSpray />
-      </span>
 
       <span className="hero-prop l" aria-hidden="true">
-        <Kalash />
+        <GachhKouto />
       </span>
       <span className="hero-prop r" aria-hidden="true">
-        <Shankha />
+        <BoronKulo />
       </span>
 
       <a

@@ -35,7 +35,7 @@ const butterfly = ([a, b]) =>
 
 const ring = (n, petal) => Array.from({ length: n }, (_, i) => petal((360 / n) * i)).join('');
 
-const FLOWERS = [
+export const FLOWERS = [
   // marigold (gada)
   `<svg viewBox="-12 -12 24 24" width="22" height="22">${ring(14, (a) => `<ellipse cx="0" cy="-7" rx="3" ry="5" fill="#ee7f00" transform="rotate(${a})"/>`)}${ring(10, (a) => `<ellipse cx="0" cy="-4.5" rx="2.4" ry="4" fill="#ffa62b" transform="rotate(${a + 18})"/>`)}<circle r="3" fill="#ffc94a"/></svg>`,
   // jasmine (beli)

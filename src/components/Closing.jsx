@@ -1,10 +1,12 @@
 import { useRef } from 'react';
-import { gsap, useGSAP, K, T } from '../lib/gsap';
+import { gsap, ScrollTrigger, useGSAP, K, T } from '../lib/gsap';
 import { usePetals } from '../lib/petals';
+import { flowerShower } from '../lib/flowerShower';
 import { card } from '../data/card';
 import { ShankhaPolaIcon, SindoorIcon, AlponaBand, RajanigandhaMala } from './art/Art';
 import ToniLights from './ToniLights';
 import { SplitText } from './Common';
+import { Lettered } from './Lettering';
 import { srcSetOf } from '../lib/img';
 
 export default function Closing() {
@@ -36,6 +38,8 @@ export default function Closing() {
         autoAlpha: 0, y: 30 * K, duration: 1 * T, ease: 'power3.out',
         scrollTrigger: { trigger: '.sign', start: 'top 95%' },
       });
+      // the finale: flowers rain down once as the guest reaches the blessing
+      ScrollTrigger.create({ trigger: '.closing-quote', start: 'top 70%', once: true, onEnter: flowerShower });
     },
     { scope: root }
   );
@@ -78,7 +82,7 @@ export default function Closing() {
         <SplitText as="blockquote" text={closing.quote} className="closing-quote" />
         <p className="sign">
           {closing.signPre}
-          <strong>{closing.sign}</strong>
+          <Lettered as="strong" text={closing.sign} tone="gold" />
         </p>
       </div>
       <AlponaBand className="foot-alpona" color="#d4a04a" />

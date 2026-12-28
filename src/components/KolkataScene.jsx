@@ -10,6 +10,7 @@ import { useEffect, useRef } from 'react';
 import { gsap, useGSAP } from '../lib/gsap';
 import { card } from '../data/card';
 import { Palki } from './art/Art';
+import { Lettered } from './Lettering';
 
 const DECK = 250;
 const r1 = (n) => Math.round(n * 10) / 10;
@@ -192,7 +193,7 @@ export default function KolkataScene() {
     <section className="kolkata scallop" id="kolkata" ref={root} aria-label="কলকাতার ছবি: হাওড়া ব্রিজ">
       <div className="ks-caption">
         <p className="eyebrow">{kolkata.eyebrow}</p>
-        <p className="ks-title">{kolkata.title}</p>
+        <Lettered as="p" className="ks-title" text={kolkata.title} />
       </div>
 
       <svg ref={svg} className="ks-svg" viewBox="0 0 1200 360" preserveAspectRatio="xMidYMax slice" aria-hidden="true">

@@ -16,6 +16,8 @@ import Gallery from './components/Gallery';
 import Venue from './components/Venue';
 import KolkataScene from './components/KolkataScene';
 import Closing from './components/Closing';
+import { LetteringDefs } from './components/Lettering';
+import Ambient from './components/Ambient';
 
 export default function App() {
   const [opened, setOpened] = useState(false);
@@ -54,9 +56,11 @@ export default function App() {
   return (
     <>
       <div className="progress" ref={progress} aria-hidden="true" />
+      <LetteringDefs />
       {!opened && <Envelope onOpenStart={music.start} onOpened={handleOpened} />}
       {opened && music.available && <MusicButton playing={music.playing} onToggle={music.toggle} />}
       {opened && <QuickNav />}
+      {opened && <Ambient />}
       <main inert={!opened}>
         <Hero started={opened} />
         <Families />

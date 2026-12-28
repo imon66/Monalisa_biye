@@ -39,6 +39,12 @@ export default function QuickNav() {
     };
   }, []);
 
+  // lets the music button lift itself above the bar while the bar is showing
+  useEffect(() => {
+    document.documentElement.classList.toggle('qn-on', show);
+    return () => document.documentElement.classList.remove('qn-on');
+  }, [show]);
+
   const go = (id) => (e) => {
     e.preventDefault();
     document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' });

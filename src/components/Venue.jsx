@@ -4,6 +4,7 @@ import { card } from '../data/card';
 import { TrainIcon, BusIcon, WalkIcon, MapPinIcon, CopyIcon, PhoneIcon, AltaFoot } from './art/Art';
 import { SectionHead } from './Common';
 import RouteMap from './RouteMap';
+import { Lettered } from './Lettering';
 
 const MODE_ICON = { train: TrainIcon, bus: BusIcon, walk: WalkIcon };
 
@@ -118,7 +119,7 @@ export default function Venue() {
         </a>
 
         <div className="routes">
-          <h3 className="routes-title">{venue.routesTitle}</h3>
+          <Lettered as="h3" className="routes-title" text={venue.routesTitle} />
           {venue.routes.map((r) => {
             const Icon = MODE_ICON[r.mode] || WalkIcon;
             return (

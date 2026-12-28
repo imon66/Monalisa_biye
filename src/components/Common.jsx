@@ -1,12 +1,13 @@
 import { Fragment } from 'react';
 import { KalkaFlourish } from './art/Art';
+import { Lettered } from './Lettering';
 
-/** Eyebrow + big title + gold flourish, used at the top of every section. */
-export function SectionHead({ eyebrow, title, className = '' }) {
+/** Eyebrow + big lettered title + gold flourish, used at the top of every section. */
+export function SectionHead({ eyebrow, title, tone, className = '' }) {
   return (
     <header className={`sec-head ${className}`}>
       {eyebrow && <p className="eyebrow">{eyebrow}</p>}
-      <h2 className="sec-title">{title}</h2>
+      <Lettered as="h2" className="sec-title" text={title} tone={tone} />
       <KalkaFlourish className="sec-flourish" />
     </header>
   );

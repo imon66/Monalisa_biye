@@ -4,7 +4,8 @@ import { gsap, useGSAP } from '../lib/gsap';
 export default function MusicButton({ playing, onToggle }) {
   const ref = useRef(null);
   useGSAP(() => {
-    gsap.from(ref.current, { scale: 0, rotation: -90, duration: 0.7, ease: 'back.out(2)' });
+    // clearProps hands transform back to the CSS, which lifts the button above the quick-nav
+    gsap.from(ref.current, { scale: 0, rotation: -90, duration: 0.7, ease: 'back.out(2)', clearProps: 'transform' });
   });
   return (
     <button

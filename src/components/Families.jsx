@@ -96,7 +96,7 @@ export default function Families() {
     <section className="families maroon scallop has-lights" id="families" ref={root}>
       <ToniLights className="sec-lights" />
       <div className="wrap">
-        <SectionHead eyebrow={families.eyebrow} title={families.title} />
+        <SectionHead eyebrow={families.eyebrow} title={families.title} tone="gold" />
         <div className="fam-grid">
           <FamCard person={families.groom} side="groom" />
           <div className="knot-wrap">

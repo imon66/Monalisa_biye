@@ -108,6 +108,140 @@ export function Shankha({ className = '', style }) {
   );
 }
 
+/* Gachh kouto: the tall painted wooden sindoor box carried at a Bengali wedding */
+export function GachhKouto({ className = '', style }) {
+  const id = useId();
+  const g = (n) => uid(id, n);
+  const scallops = Array.from({ length: 8 }, (_, i) => 9 + i * 5.75);
+  const zigzag = Array(7).fill('l2.6 -3.2 2.6 3.2').join(' ');
+  return (
+    <svg className={className} style={style} viewBox="0 0 64 170" aria-hidden="true">
+      <defs>
+        <linearGradient id={g('wood')} x1="0" x2="1">
+          <stop offset="0" stopColor="#7e150e" />
+          <stop offset=".42" stopColor="#d23a26" />
+          <stop offset="1" stopColor="#6e120b" />
+        </linearGradient>
+        <linearGradient id={g('rim')} x1="0" x2="1">
+          <stop offset="0" stopColor="#a5761f" />
+          <stop offset=".5" stopColor="#f3d58f" />
+          <stop offset="1" stopColor="#a5761f" />
+        </linearGradient>
+      </defs>
+      <ellipse cx="32" cy="164" rx="24" ry="4" fill="#000" opacity=".16" />
+      {/* foot and belly */}
+      <path d="M19 163 L45 163 L41 153 L23 153Z" fill="#6e0f0a" />
+      <rect x="20" y="151" width="24" height="3.2" rx="1.6" fill={`url(#${g('rim')})`} />
+      <path d="M23 152 C5 146 3 116 17 104 L47 104 C61 116 59 146 41 152Z" fill={`url(#${g('wood')})`} />
+      <path
+        d={`M${scallops[0]} 113 ${scallops.slice(1).map((x) => `Q${x - 2.9} 119 ${x} 113`).join(' ')}`}
+        stroke="#fff3d6"
+        strokeWidth="1.6"
+        fill="none"
+      />
+      {scallops.slice(1).map((x) => (
+        <circle key={x} cx={x - 2.9} cy="119.5" r="1" fill="#f7c844" />
+      ))}
+      {[-15, -7.5, 7.5, 15].map((dx, i) => (
+        <ellipse key={dx} cx={32 + dx} cy="131" rx="2.2" ry="5.2" fill={i % 3 ? '#f7c844' : '#3f8f3b'} transform={`rotate(${dx > 0 ? 18 : -18} ${32 + dx} 131)`} />
+      ))}
+      <g transform="translate(32 131)" fill="#fff3d6">
+        {[0, 60, 120, 180, 240, 300].map((a) => (
+          <ellipse key={a} cx="0" cy="-3.6" rx="1.7" ry="3.4" transform={`rotate(${a})`} />
+        ))}
+        <circle r="2" fill="#f7c844" />
+      </g>
+      <path d="M10 143 C22 149 42 149 54 143" stroke="#fff3d6" strokeWidth="1.4" fill="none" />
+      {/* neck and the middle tier */}
+      <path d="M22 104 L42 104 L39 96 L25 96Z" fill="#8e1b12" />
+      {[26, 30, 34, 38].map((x) => (
+        <circle key={x} cx={x} cy="100" r="1" fill="#f7c844" />
+      ))}
+      <ellipse cx="32" cy="95.5" rx="13" ry="3" fill={`url(#${g('rim')})`} />
+      <path d="M21 95 C15 90 15 79 21 75 L43 75 C49 79 49 90 43 95Z" fill={`url(#${g('wood')})`} />
+      <path d={`M14.6 86.6 ${zigzag}`} stroke="#fff3d6" strokeWidth="1.3" fill="none" strokeLinejoin="round" />
+      <ellipse cx="32" cy="74.5" rx="12.5" ry="2.6" fill="#2f7a32" />
+      <ellipse cx="32" cy="74.5" rx="12.5" ry="2.6" fill="none" stroke="#f7c844" strokeWidth=".8" strokeDasharray="1.4 2" />
+      {/* stepped lid and spire */}
+      <path d="M18 74 C21 66 43 66 46 74Z" fill={`url(#${g('wood')})`} />
+      {[23, 28, 32, 36, 41].map((x) => (
+        <circle key={x} cx={x} cy={71 - (x === 32 ? 1.4 : x === 28 || x === 36 ? 0.9 : 0)} r=".9" fill="#fff3d6" />
+      ))}
+      <ellipse cx="32" cy="66.5" rx="9" ry="2" fill={`url(#${g('rim')})`} />
+      <path d="M23 66 C25 58 39 58 41 66Z" fill={`url(#${g('wood')})`} />
+      <ellipse cx="32" cy="58.5" rx="6.5" ry="1.6" fill="#2f7a32" />
+      <path d="M26 58 C27 51 37 51 38 58Z" fill={`url(#${g('wood')})`} />
+      <path d="M28.5 52 C29.5 43 30.6 34 32 22 C33.4 34 34.5 43 35.5 52Z" fill={`url(#${g('wood')})`} />
+      <circle cx="32" cy="45" r="2.8" fill={`url(#${g('rim')})`} />
+      <circle cx="32" cy="35" r="2.1" fill="#c1121f" stroke="#f3d58f" strokeWidth=".7" />
+      <circle cx="32" cy="21" r="2" fill={`url(#${g('rim')})`} />
+      <path d="M31 20 L32 11 L33 20Z" fill="#a5761f" />
+      <ellipse cx="21" cy="128" rx="2.6" ry="13" fill="#fff" opacity=".14" />
+    </svg>
+  );
+}
+
+const KULO = 'M16 126 C13 96 9 66 11 50 C15 22 36 6 60 6 C84 6 105 22 109 50 C111 66 107 96 104 126Z';
+const KULO_TRAY = 'M27 117 C25 93 22 68 23 54 C26 32 41 19 60 19 C79 19 94 32 97 54 C98 68 95 93 93 117Z';
+
+/* Boron kulo: the winnowing tray used to welcome the bride, with a pleated red frill and a painted শ্রী */
+export function BoronKulo({ className = '', style }) {
+  const id = useId();
+  const g = (n) => uid(id, n);
+  return (
+    <svg className={className} style={style} viewBox="0 0 120 140" aria-hidden="true">
+      <defs>
+        <radialGradient id={g('cane')} cx=".5" cy=".45" r=".6">
+          <stop offset="0" stopColor="#ffe27a" />
+          <stop offset=".6" stopColor="#f4b52c" />
+          <stop offset="1" stopColor="#d8871a" />
+        </radialGradient>
+        <pattern id={g('weave')} width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+          <path d="M0 2.5H5M2.5 0V5" stroke="#a8641a" strokeWidth=".7" />
+        </pattern>
+        <linearGradient id={g('band')} x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stopColor="#d0182a" />
+          <stop offset="1" stopColor="#8a0d14" />
+        </linearGradient>
+      </defs>
+      <ellipse cx="60" cy="133" rx="46" ry="5" fill="#000" opacity=".16" />
+      {/* pleated frill: solid edge, darker pleats, then a beaded scallop just outside */}
+      <path d={KULO} fill="#b3141c" stroke="#c81d25" strokeWidth="11" strokeLinejoin="round" />
+      <path d={KULO} fill="none" stroke="#7d0a12" strokeWidth="11" strokeDasharray="1.2 4.2" opacity=".55" />
+      <path d={KULO} transform="translate(60 66) scale(1.075) translate(-60 -66)" fill="none" stroke="#c81d25" strokeWidth="4.6" strokeDasharray=".1 5.2" strokeLinecap="round" />
+      <path d={KULO_TRAY} fill={`url(#${g('cane')})`} />
+      <path d={KULO_TRAY} fill={`url(#${g('weave')})`} opacity=".38" />
+      <path d={KULO_TRAY} fill="none" stroke="#e8dcc4" strokeWidth=".8" />
+      <path d={KULO_TRAY} fill="none" stroke="#fff6e0" strokeWidth="2.6" strokeDasharray=".1 3.4" strokeLinecap="round" />
+      <text x="60" y="82" textAnchor="middle" fontFamily="'Tiro Bangla', serif" fontSize="36" fill="#7a0d1a">
+        শ্রী
+      </text>
+      {[46, 53, 60, 67, 74].map((x) => (
+        <circle key={x} cx={x} cy="97" r="2" fill="#7a0d1a" />
+      ))}
+      <path d="M17 115 L103 115 L105 129 L15 129Z" fill={`url(#${g('band')})`} />
+      <path d="M17 115 H103" stroke="#f3d58f" strokeWidth="1.2" />
+    </svg>
+  );
+}
+
+/* Red corner curl for the hero frame, drawn for the top-left corner (CSS mirrors it for the others) */
+export function FrameCorner({ className = '' }) {
+  return (
+    <svg className={className} viewBox="0 0 40 40" aria-hidden="true" fill="none" stroke="#c1121f" strokeLinecap="round">
+      <path d="M4 36 V4 H36" strokeWidth="1.2" />
+      <path d="M10 25 C10 16 16 10 25 10" strokeWidth="1.1" />
+      <path d="M25 10 c4.5 0 6.5 3.6 4.6 6.2 c-1.6 2.1 -4.6 1 -4.2 -1.3" strokeWidth="1.1" />
+      <path d="M10 25 c0 4.5 3.6 6.5 6.2 4.6 c2.1 -1.6 1 -4.6 -1.3 -4.2" strokeWidth="1.1" />
+      <g fill="#c1121f" stroke="none">
+        <circle cx="4" cy="4" r="2.2" />
+        <circle cx="4" cy="40" r="1.1" />
+        <circle cx="40" cy="4" r="1.1" />
+      </g>
+    </svg>
+  );
+}
+
 /* Clay pradip (diya) with a flickering flame */
 export function Diya({ className = '', style }) {
   const id = useId();
@@ -543,94 +677,8 @@ export function Mukut({ className = '' }) {
   );
 }
 
-/* Chandan: graded dots like the side patterns drawn on a Bengali bride's face,
-   as two curved strings framing the prajapati. Units: the butterfly is 100 wide. */
-const CHANDAN = (() => {
-  const dots = [];
-  const n = 8;
-  const R = 64;
-  [145, -35].forEach((start, side) => {
-    for (let i = 0; i < n; i++) {
-      const t = i / (n - 1);
-      const a = ((start + 70 * t) * Math.PI) / 180;
-      dots.push({
-        x: R * Math.cos(a),
-        y: R * Math.sin(a),
-        r: 1.1 + 2.3 * Math.sin(Math.PI * t),
-        red: (i + side) % 2 === 0,
-      });
-    }
-  });
-  return dots;
-})();
-
-export function ChandanArc({ className = '' }) {
-  return (
-    <svg className={className} viewBox="-95 -50 190 100" aria-hidden="true">
-      {CHANDAN.map((d, i) => (
-        <circle key={i} cx={d.x.toFixed(1)} cy={d.y.toFixed(1)} r={d.r.toFixed(2)} fill={d.red ? '#c1121f' : '#d4a04a'} />
-      ))}
-    </svg>
-  );
-}
-
 const BANANA_LEAF = 'M0 0 C26 -44 118 -66 182 -16 C150 2 70 18 0 0Z';
 const BANANA_RIB = 'M0 0 C52 -30 130 -42 182 -16';
-
-/* Kola gachh: banana plants stand at the gate and the chhadnatala of a Bengali wedding */
-export function KolaGachh({ className = '', flip = false }) {
-  const id = useId();
-  const g = (n) => uid(id, n);
-  const leaves = [
-    { t: 'rotate(-58)', s: 0.9 },
-    { t: 'scale(-1 1) rotate(-52)', s: 0.86 },
-    { t: 'rotate(-22)', s: 1 },
-    { t: 'scale(-1 1) rotate(-18)', s: 0.96 },
-    { t: 'rotate(14)', s: 0.78 },
-    { t: 'scale(-1 1) rotate(20)', s: 0.74 },
-  ];
-  return (
-    <svg className={className} viewBox="0 0 220 430" aria-hidden="true" style={flip ? { transform: 'scaleX(-1)' } : undefined}>
-      <defs>
-        <linearGradient id={g('trunk')} x1="0" x2="1">
-          <stop offset="0" stopColor="#8fb04a" />
-          <stop offset=".5" stopColor="#cfe08a" />
-          <stop offset="1" stopColor="#7d9f3c" />
-        </linearGradient>
-        <linearGradient id={g('leaf')} x1="0" y1="0" x2="1" y2="0">
-          <stop offset="0" stopColor="#2f7a32" />
-          <stop offset="1" stopColor="#5fae43" />
-        </linearGradient>
-      </defs>
-      <path d="M96 430 C98 340 100 262 102 200 L120 200 C122 262 124 340 126 430Z" fill={`url(#${g('trunk')})`} />
-      {[106, 111, 116].map((x) => (
-        <path key={x} d={`M${x} 205 L${x + (x - 111) * 0.15} 428`} stroke="#6f8f34" strokeWidth="1" opacity=".55" />
-      ))}
-      <g>
-        <animateTransform attributeName="transform" type="rotate" values="-1.6 111 204;1.6 111 204;-1.6 111 204" dur="6s" repeatCount="indefinite" />
-        {leaves.map((l, i) => (
-          <g key={i} transform={`translate(111 204) ${l.t} scale(${l.s})`}>
-            <path d={BANANA_LEAF} fill={`url(#${g('leaf')})`} />
-            <path d={BANANA_RIB} stroke="#c5e39a" strokeWidth="2" fill="none" />
-            {/* the torn edges a banana leaf gets in the wind */}
-            {[56, 96, 136].map((x) => (
-              <path key={x} d={`M${x} ${-37 - (x - 56) * 0.05} L${x + 6} ${-25 - (x - 56) * 0.06}`} stroke="#f6ead0" strokeWidth="1.6" opacity=".75" />
-            ))}
-            {[70, 120].map((x) => (
-              <path key={x} d={`M${x} ${4 - (x - 70) * 0.06} L${x + 6} ${-6 - (x - 70) * 0.06}`} stroke="#f6ead0" strokeWidth="1.4" opacity=".6" />
-            ))}
-          </g>
-        ))}
-        {/* young rolled leaf */}
-        <path d="M108 206 C106 150 110 100 116 70 C120 100 118 150 114 206Z" fill="#7cc254" />
-        {/* banana flower (mocha) */}
-        <path d="M124 214 C150 220 160 240 158 262" stroke="#6f8f34" strokeWidth="3" fill="none" />
-        <path d="M158 256 C174 268 174 294 158 310 C142 294 142 268 158 256Z" fill="#6e1838" />
-        <path d="M158 262 C166 272 166 290 158 302" stroke="#a23a5c" strokeWidth="2" fill="none" />
-      </g>
-    </svg>
-  );
-}
 
 /* ---------------------------------------------------------------------------
    শাঁখা-পলা and সিঁদুর কৌটো (closing photo), alta footprint (venue)

@@ -182,18 +182,27 @@ section {
   color: var(--maroon);
 }
 .sec-title {
-  font-family: var(--display);
-  font-weight: 400;
   font-size: clamp(2.3rem, 8.5vw, 3.7rem);
-  line-height: 1.2;
   margin: 0;
-  color: var(--sindoor);
 }
-.maroon .sec-title {
-  color: #fff3d6;
+/* lettered headings (see Lettering.jsx): the SVG is 1.36em tall, so the text inside
+   comes out at the heading's own font-size; --reveal wipes it in like a brush stroke */
+.lettered {
+  --reveal: 1;
+  -webkit-mask-image: linear-gradient(90deg, #000 calc(var(--reveal) * 125% - 25%), transparent calc(var(--reveal) * 125%));
+  mask-image: linear-gradient(90deg, #000 calc(var(--reveal) * 125% - 25%), transparent calc(var(--reveal) * 125%));
 }
-.holud .sec-title {
-  color: var(--maroon);
+.lettered svg {
+  display: block;
+  width: min(100%, calc(1.36em * var(--ar)));
+  height: auto;
+  margin: 0 auto;
+  overflow: visible;
+}
+/* the closing quote is too long to letter by hand; it gets the same pen weight and gilt edge in CSS */
+.closing-quote {
+  -webkit-text-stroke: 0.016em currentColor;
+  text-shadow: 0.02em 0.035em 0 #b07a1e, 0 0.08em 0.14em rgba(0, 0, 0, 0.35);
 }
 .sec-flourish {
   /* the stitched line inside each kalka takes the section colour, like a cut-out */
@@ -286,26 +295,34 @@ section {
 .music-btn {
   position: fixed;
   right: max(14px, env(safe-area-inset-right, 0px));
-  bottom: calc(max(12px, env(safe-area-inset-bottom, 0px)) + 72px);
+  bottom: max(12px, env(safe-area-inset-bottom, 0px));
   z-index: 70;
-  width: 54px;
-  height: 54px;
+  width: 44px;
+  height: 44px;
   border-radius: 50%;
   border: 0;
   cursor: pointer;
   display: grid;
   place-items: center;
   background: radial-gradient(circle at 35% 30%, #8a1424, var(--maroon));
-  box-shadow: 0 0 0 2px var(--gold), 0 0 0 5px rgba(78, 9, 18, 0.85), 0 10px 24px rgba(0, 0, 0, 0.35);
+  box-shadow: 0 0 0 2px var(--gold), 0 0 0 4px rgba(78, 9, 18, 0.85), 0 8px 20px rgba(0, 0, 0, 0.32);
+  transition: transform 0.45s cubic-bezier(0.2, 0.9, 0.3, 1.15);
+}
+/* on narrow phones the quick-nav bar reaches under the button, so the button lifts above it
+   while the bar is showing; wider screens have room for both side by side */
+@media (max-width: 439px) {
+  .qn-on .music-btn {
+    transform: translateY(-70px);
+  }
 }
 .music-btn .bars {
   display: flex;
   align-items: flex-end;
-  gap: 3px;
-  height: 20px;
+  gap: 2.5px;
+  height: 16px;
 }
 .music-btn .bars i {
-  width: 3.5px;
+  width: 3px;
   height: 6px;
   border-radius: 2px;
   background: var(--gold-lt);
@@ -325,17 +342,17 @@ section {
 .music-btn:not(.is-on)::after {
   content: '';
   position: absolute;
-  width: 30px;
+  width: 24px;
   height: 2px;
   background: var(--gold-lt);
   transform: rotate(-45deg);
 }
 @keyframes eq {
   from {
-    height: 5px;
+    height: 4px;
   }
   to {
-    height: 20px;
+    height: 16px;
   }
 }
 
@@ -506,6 +523,49 @@ section {
 .qn-ic {
   width: 20px;
   height: 20px;
+}
+
+/* ---------- ambient layer: prajapati in flight and rising gold sparks (Ambient.jsx) ---------- */
+.ambient {
+  position: fixed;
+  inset: 0;
+  z-index: 8;
+  overflow: hidden;
+  pointer-events: none;
+}
+.amb-spark,
+.amb-bf {
+  position: absolute;
+  left: 0;
+  top: 0;
+  will-change: transform;
+}
+.amb-spark {
+  width: 8px;
+  height: 8px;
+  margin: -4px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #fffbe6 0 22%, rgba(247, 200, 68, 0.85) 40%, rgba(247, 200, 68, 0) 70%);
+  opacity: 0;
+}
+.amb-bf {
+  margin: -16px 0 0 -20px;
+}
+.amb-bf svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+  filter: drop-shadow(0 5px 4px rgba(60, 10, 10, 0.2));
+}
+/* a real wingbeat: the wings close much further, and much faster, than on the card's crest */
+.amb-bf .pj-wing {
+  animation: ambFlap var(--beat, 0.3s) ease-in-out infinite alternate;
+}
+@keyframes ambFlap {
+  to {
+    transform: scaleX(0.3);
+  }
 }
 
 /* ==========================================================================
@@ -775,7 +835,7 @@ section {
   place-items: center;
   overflow: hidden;
   text-align: center;
-  padding: clamp(120px, 19vh, 170px) 0 clamp(190px, 26vh, 240px);
+  padding: clamp(120px, 19vh, 170px) 0 clamp(210px, 30vh, 260px);
 }
 .toran {
   position: absolute;
@@ -851,23 +911,24 @@ section {
     transform: rotate(2.4deg);
   }
 }
+/* double border like the printed card: a gold band with a thin sindoor line inside,
+   and red curls in the corners */
 .frame {
   position: absolute;
-  inset: 14px 14px 66px;
-  border: 1.5px solid rgba(212, 160, 74, 0.75);
-  border-radius: 4px;
+  inset: 12px;
+  border: 3px solid #e2bd85;
   pointer-events: none;
 }
 .frame::before {
   content: '';
   position: absolute;
-  inset: 6px;
-  border: 1px dashed rgba(212, 160, 74, 0.55);
+  inset: 3px;
+  border: 1px solid rgba(193, 18, 31, 0.38);
 }
 .frame .c {
   position: absolute;
-  width: 40px;
-  height: 40px;
+  width: 34px;
+  height: 34px;
 }
 .frame .c svg {
   display: block;
@@ -876,126 +937,32 @@ section {
   overflow: visible;
 }
 .frame .tl {
-  top: -17px;
-  left: -17px;
-}
-.frame .tl svg {
-  transform: rotate(-45deg);
+  top: 7px;
+  left: 7px;
 }
 .frame .tr {
-  top: -17px;
-  right: -17px;
-}
-.frame .tr svg {
-  transform: scaleX(-1) rotate(-45deg);
+  top: 7px;
+  right: 7px;
+  transform: scaleX(-1);
 }
 .frame .bl {
-  bottom: -17px;
-  left: -17px;
-}
-.frame .bl svg {
-  transform: scaleY(-1) rotate(-45deg);
+  bottom: 7px;
+  left: 7px;
+  transform: scaleY(-1);
 }
 .frame .br {
-  bottom: -17px;
-  right: -17px;
+  bottom: 7px;
+  right: 7px;
+  transform: scale(-1, -1);
 }
-.frame .br svg {
-  transform: scale(-1, -1) rotate(-45deg);
-}
-/* red-oxide floor strip with a white alpona border; the kalash and shankha stand on it */
-.hero-alpona {
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 12px;
-  z-index: 1;
-  height: 46px;
-  padding: 5px 0;
-  background: linear-gradient(180deg, #a8321f, #8a2416);
-  box-shadow: inset 0 3px 6px rgba(0, 0, 0, 0.2), 0 -1px 0 rgba(212, 160, 74, 0.8);
-  clip-path: inset(0 0 0 0);
-}
-.hero-alpona svg {
-  display: block;
-}
-.hero-crest {
-  --pw: clamp(78px, 21vw, 100px); /* butterfly width */
-  --pp: clamp(10px, 3vw, 14px); /* space above it */
-  position: relative;
-  width: var(--pw);
-  margin: 0 auto 4px;
-  padding-top: var(--pp);
-}
-/* centred on the butterfly's body and sized from its width, so the dots always clear the wings */
-.hero-chandan {
-  position: absolute;
-  left: 50%;
-  top: calc(var(--pp) + var(--pw) * 0.37);
-  width: calc(var(--pw) * 1.9);
-  height: auto;
-  translate: -50% -50%;
-  overflow: visible;
-}
-.hero-praja {
-  position: relative;
-  display: block;
-  width: 100%;
-  height: auto;
-  margin: 0 auto;
-  overflow: visible;
-}
-/* faint alpona behind the title + a warm glow */
-.hero-mandala {
-  position: absolute;
-  left: 50%;
-  top: 47%;
-  z-index: 0;
-  width: min(122vw, 840px);
-  aspect-ratio: 1;
-  translate: -50% -50%;
-  pointer-events: none;
-  animation: spin 180s linear infinite;
-}
+/* a warm glow behind the lettering */
 .hero-inner::before {
   content: '';
   position: absolute;
   inset: -6% -14%;
   z-index: -1;
-  background: radial-gradient(closest-side, rgba(247, 200, 68, 0.24), transparent);
+  background: radial-gradient(closest-side, rgba(247, 200, 68, 0.2), transparent);
   pointer-events: none;
-}
-/* banana plants on both sides, standing on the alpona floor (wide screens) */
-.hero-kola {
-  display: none;
-  position: absolute;
-  bottom: 50px;
-  z-index: 1;
-  width: clamp(150px, 15vw, 230px);
-  pointer-events: none;
-}
-.hero-kola svg {
-  display: block;
-  width: 100%;
-  height: auto;
-  overflow: visible;
-}
-.hero-kola.l {
-  left: max(20px, 3vw);
-}
-.hero-kola.r {
-  right: max(20px, 3vw);
-}
-@media (min-width: 900px) and (min-height: 640px) {
-  .hero-kola {
-    display: block;
-  }
-  .hero-prop.l {
-    left: calc(max(20px, 3vw) + clamp(150px, 15vw, 230px) * 0.55);
-  }
-  .hero-prop.r {
-    right: calc(max(20px, 3vw) + clamp(150px, 15vw, 230px) * 0.5);
-  }
 }
 .pj-wing {
   transform-box: fill-box;
@@ -1010,11 +977,12 @@ section {
 .hero-inner {
   position: relative;
   z-index: 2;
-  max-width: 780px;
-  padding: 0 22px;
+  width: 100%;
+  max-width: 620px;
+  padding: 0 16px;
 }
 .mantra {
-  margin: 0 0 6px;
+  margin: 0;
   font-family: var(--ui);
   font-weight: 600;
   color: var(--sindoor);
@@ -1022,156 +990,43 @@ section {
   font-size: clamp(0.85rem, 3.2vw, 1.02rem);
 }
 .title-wrap {
-  font-size: clamp(4.4rem, 22vw, 9.6rem);
   --reveal: 1;
-  /* the title's extra top padding (room for the tall ি) is taken back here */
-  margin: -0.2em 0 0;
-  line-height: 1;
+  margin: 0;
   /* soft brush-like wipe from left to right, driven by --reveal (0 → 1) */
   -webkit-mask-image: linear-gradient(90deg, #000 calc(var(--reveal) * 125% - 25%), transparent calc(var(--reveal) * 125%));
   mask-image: linear-gradient(90deg, #000 calc(var(--reveal) * 125% - 25%), transparent calc(var(--reveal) * 125%));
 }
-.title {
-  display: inline-block;
-  /* Galada's ি rises ~0.96em above the baseline, past the normal line box;
-     the padding keeps it inside the text-clip and the reveal mask */
-  padding: 0.28em 0.18em 0.16em;
-  font-family: var(--display);
-  font-weight: 400;
-  font-size: clamp(4.4rem, 22vw, 9.6rem);
-  line-height: 1.12;
-  background:
-    linear-gradient(105deg, transparent 44%, rgba(255, 236, 190, 0.55) 50%, transparent 56%) 160% 0 / 300% 100% no-repeat,
-    linear-gradient(176deg, #e3343f 12%, #a10d1b 56%, #c9771a 96%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-  filter: drop-shadow(0 3px 0 rgba(120, 20, 10, 0.16));
-  animation: shine 6s ease-in-out 4.5s infinite;
-}
-@keyframes shine {
-  0% {
-    background-position: 160% 0, 0 0;
-  }
-  45%,
-  100% {
-    background-position: -60% 0, 0 0;
-  }
-}
-.title-flourish {
-  --flourish-line: var(--ivory);
+.lettering {
   display: block;
-  width: min(270px, 66vw);
-  height: 48px;
-  margin: -8px auto 8px;
-  color: #c98a2a;
+  width: min(100%, 540px);
+  height: auto;
+  margin: 0 auto;
+  overflow: visible;
 }
 .hero-names {
-  margin: 0;
+  margin: 6px 0 0;
   display: flex;
   justify-content: center;
   align-items: baseline;
   flex-wrap: wrap;
-  gap: 0.28em;
+  gap: 0.24em;
   font-family: var(--display);
-  font-size: clamp(2.3rem, 10.5vw, 4rem);
+  font-size: clamp(2.1rem, 10vw, 3.6rem);
   line-height: 1.25;
-  color: var(--sindoor);
+  color: #b3161f;
 }
 .hero-names > span {
   display: inline-block;
 }
 .hero-names .amp {
-  display: inline-grid;
-  place-items: center;
-  width: 1.5em;
-  height: 1.5em;
-  margin: 0 0.1em;
-  align-self: center;
-  border-radius: 50%;
-  border: 1.5px solid var(--gold);
-  box-shadow: inset 0 0 0 3px var(--ivory), inset 0 0 0 4px rgba(212, 160, 74, 0.5);
   font-size: 0.5em;
-  line-height: 1;
-  padding-top: 0.12em;
-  color: #b07a1e;
-  background: rgba(247, 200, 68, 0.14);
-}
-.hero-sub::before,
-.hero-sub::after {
-  content: '';
-  display: inline-block;
-  width: 22px;
-  height: 1.5px;
-  margin: 0 10px;
-  vertical-align: middle;
-  background: var(--gold);
+  color: var(--gold);
 }
 .hero-sub {
-  margin: 8px 0 16px;
+  margin: 8px 0 0;
   font-family: var(--ui);
   color: var(--ink-soft);
-  font-size: clamp(1rem, 3.8vw, 1.22rem);
-}
-/* red ticket with notched sides: Bengali date on top, English date below */
-.hero-date-wrap {
-  display: inline-block;
-  filter: drop-shadow(0 10px 14px rgba(161, 13, 27, 0.28));
-}
-.hero-date {
-  position: relative;
-  display: inline-flex;
-  flex-direction: column;
-  align-items: center;
-  margin: 0;
-  padding: 9px 34px 10px;
-  border-radius: 10px;
-  background: linear-gradient(180deg, #d0182a, #a10d1b);
-  color: #fff3d6;
-  -webkit-mask:
-    radial-gradient(circle 9px at 0 50%, transparent 97%, #000) left / 51% 100% no-repeat,
-    radial-gradient(circle 9px at 100% 50%, transparent 97%, #000) right / 51% 100% no-repeat;
-  mask:
-    radial-gradient(circle 9px at 0 50%, transparent 97%, #000) left / 51% 100% no-repeat,
-    radial-gradient(circle 9px at 100% 50%, transparent 97%, #000) right / 51% 100% no-repeat;
-}
-.hero-date::after {
-  content: '';
-  position: absolute;
-  inset: 4px 16px;
-  border: 1px dashed rgba(243, 213, 143, 0.7);
-  border-radius: 6px;
-  pointer-events: none;
-}
-.hd-bn {
-  font-family: var(--atma);
-  font-weight: 700;
-  font-size: clamp(1.12rem, 4.7vw, 1.38rem);
-  line-height: 1.3;
-}
-.hd-en {
-  font-family: var(--ui);
-  font-size: clamp(0.84rem, 3.3vw, 0.98rem);
-  line-height: 1.45;
-  color: var(--gold-lt);
-}
-@media (min-width: 600px) {
-  .hero-date {
-    flex-direction: row;
-    align-items: center;
-    gap: 14px;
-    padding: 11px 38px;
-  }
-  .hd-en::before {
-    content: '';
-    display: inline-block;
-    width: 6px;
-    height: 6px;
-    margin-right: 14px;
-    vertical-align: middle;
-    background: var(--gold-lt);
-    transform: rotate(45deg);
-  }
+  font-size: clamp(0.98rem, 3.7vw, 1.15rem);
 }
 .hero-prop {
   position: absolute;
@@ -1182,20 +1037,22 @@ section {
   display: block;
   width: 100%;
   height: auto;
+  overflow: visible;
 }
+/* gachh kouto stands in the bottom-left corner; the boron kulo sits just above the music button */
 .hero-prop.l {
   left: 24px;
-  bottom: 50px;
-  width: clamp(62px, 15vw, 130px);
+  bottom: 18px;
+  width: clamp(50px, 13.5vw, 92px);
 }
 .hero-prop.r {
-  right: 24px;
-  bottom: 54px;
-  width: clamp(96px, 23vw, 200px);
+  right: 22px;
+  bottom: 72px;
+  width: clamp(92px, 27vw, 170px);
 }
 .scroll-cue {
   position: absolute;
-  bottom: 72px;
+  bottom: 36px;
   left: 0;
   right: 0;
   margin: 0 auto;
@@ -1768,30 +1625,8 @@ section {
   overflow: visible;
 }
 /* the art sits against the right edge; the left copy is mirrored */
-.kola-spray.hs-l svg,
 .kola-spray.ls-l svg {
   transform: scaleX(-1);
-}
-/* hero: rising from the bottom corners, behind the kalash and shankha */
-.kola-spray.hs-l,
-.kola-spray.hs-r {
-  bottom: 44px;
-  width: clamp(118px, 34vw, 190px);
-}
-.kola-spray.hs-l {
-  left: 0;
-  translate: -12% 0;
-}
-.kola-spray.hs-r {
-  right: 0;
-  translate: 12% 0;
-}
-@media (min-width: 900px) and (min-height: 640px) {
-  /* wide screens already have the full banana plants */
-  .kola-spray.hs-l,
-  .kola-spray.hs-r {
-    display: none;
-  }
 }
 /* letter: one behind the polaroids on the right, one low on the left */
 .kola-spray.ls-r {
@@ -1895,11 +1730,7 @@ section {
 }
 .ev-title {
   margin: 0;
-  font-family: var(--display);
-  font-weight: 400;
   font-size: clamp(2.1rem, 8.4vw, 2.6rem);
-  line-height: 1.25;
-  color: var(--sindoor);
 }
 .ev-date {
   margin: 2px 0 0;
@@ -2289,12 +2120,7 @@ section {
 }
 .routes-title {
   margin: 0 0 14px;
-  text-align: center;
-  font-family: var(--display);
-  font-weight: 400;
   font-size: clamp(1.9rem, 6.4vw, 2.3rem);
-  line-height: 1.3;
-  color: var(--sindoor);
 }
 .route-card {
   display: flex;
@@ -2378,11 +2204,7 @@ section {
 }
 .ks-title {
   margin: 0;
-  font-family: var(--display);
   font-size: clamp(1.6rem, 5.8vw, 2.9rem);
-  line-height: 1.25;
-  color: var(--sindoor);
-  text-shadow: 0 2px 0 rgba(255, 250, 240, 0.6);
 }
 
 /* ---------- tap burst: butterflies + flowers ---------- */
@@ -2397,9 +2219,19 @@ section {
   will-change: transform, opacity;
 }
 .bf svg,
-.tap-flower svg {
+.tap-flower svg,
+.shower-flower svg {
   display: block;
   overflow: visible;
+}
+/* পুষ্পবৃষ্টি at the closing (flowerShower.js): over the sections, under the nav and music button */
+.shower-flower {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 9;
+  pointer-events: none;
+  will-change: transform, opacity;
 }
 .bf svg {
   filter: drop-shadow(0 3px 3px rgba(60, 10, 20, 0.25));
@@ -2482,7 +2314,7 @@ section {
 .closing-quote {
   margin: 6px auto 22px;
   max-width: 620px;
-  font-family: var(--display);
+  font-family: var(--serif);
   font-size: clamp(1.5rem, 6.2vw, 2.15rem);
   line-height: 1.6;
   color: #fff3d6;
@@ -2494,11 +2326,8 @@ section {
 }
 .sign strong {
   display: block;
-  font-family: var(--atma);
-  font-weight: 700;
-  font-size: clamp(1.45rem, 5.8vw, 1.9rem);
-  line-height: 1.4;
-  color: var(--holud);
+  margin-top: 2px;
+  font-size: clamp(1.6rem, 6.4vw, 2.1rem);
 }
 .foot span {
   white-space: nowrap;
@@ -2637,8 +2466,8 @@ section {
   .routes {
     grid-area: routes;
   }
-  .routes-title {
-    text-align: left;
+  .routes-title svg {
+    margin-left: 0;
   }
 }
 
@@ -2660,8 +2489,8 @@ section {
   .scroll-cue {
     display: none;
   }
-  .title {
-    font-size: clamp(3.4rem, 12vw, 6rem);
+  .lettering {
+    width: min(100%, 340px);
   }
   /* shorter toran so it does not hang over the title */
   .mg {
@@ -2680,9 +2509,11 @@ section {
   .pulse-dot,
   .flame,
   .diya-flame,
-  .pj-wing,
-  .title {
+  .pj-wing {
     animation-duration: 6s;
+  }
+  .amb-bf .pj-wing {
+    animation-duration: 0.9s;
   }
 }
 

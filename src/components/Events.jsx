@@ -4,6 +4,7 @@ import { bn } from '../lib/bn';
 import { card } from '../data/card';
 import { AgniIcon, ThaliIcon, Kalka, KalkaBand, MarigoldSwag, JodaMach } from './art/Art';
 import { SectionHead } from './Common';
+import { Lettered } from './Lettering';
 
 const ICONS = { agni: AgniIcon, thali: ThaliIcon };
 
@@ -42,7 +43,7 @@ export default function Events() {
     <section className="schedule maroon scallop has-swag" id="schedule" ref={root}>
       <MarigoldSwag className="sec-swag" />
       <div className="wrap">
-        <SectionHead eyebrow={events.eyebrow} title={events.title} />
+        <SectionHead eyebrow={events.eyebrow} title={events.title} tone="gold" />
         <div className="ev-list">
           <span className="thread" aria-hidden="true">
             <i />
@@ -63,7 +64,7 @@ export default function Events() {
                 <div className="ev-icon">
                   <Icon />
                 </div>
-                <h3 className="ev-title">{e.title}</h3>
+                <Lettered as="h3" className="ev-title" text={e.title} />
                 <p className="ev-date">{e.date}</p>
                 <p className="ev-meta">
                   <span>{e.english}</span>

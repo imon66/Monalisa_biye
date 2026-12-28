@@ -43,10 +43,10 @@ export const card = {
   },
 
   hero: {
-    title: 'শুভ বিবাহ',
-    sub: 'আপনাকে সপরিবারে সাদর আমন্ত্রণ',
-    dateBn: '৯ই ফাল্গুন ১৪৩৩',
-    dateEn: 'সোমবার, ২২ ফেব্রুয়ারি ২০২৭',
+    title: 'শুভ বিবাহ', // small label on the envelope letter
+    // the big hand-lettered heading: small red line, large red word, gold word
+    lettering: ['আমাদের একমাত্র', 'মেয়ের', 'বিয়ে'],
+    sub: 'সপরিবারে সাদর আমন্ত্রণ',
   },
 
   families: {
@@ -229,7 +229,7 @@ export const card = {
     quote:
       '“সাত পাকে বাঁধা পড়ুক দুটি জীবন, এক সুরে মিলুক দুটি মন — আপনাদের আশীর্বাদেই সার্থক হোক এই শুভ মিলন।”',
     signPre: 'আপনাদের অপেক্ষায়,',
-    sign: 'সুমন ও মোনালিসার পরিবার',
+    sign: 'মাল পরিবার',
     footer: ['॥ শুভ বিবাহ ॥', '৯ই ফাল্গুন ১৪৩৩ · ২২ · ০২ · ২০২৭'],
   },
 
